@@ -73,12 +73,37 @@ def capture_send(to, subject, body, html=None):
     bodies[to], htmls[to] = body, html
 
 
-run("garments", emails, sent, send=capture_send, seed="me@x.com", delay=(0, 0), do_not_email_file=dne, openers_file=openers)
-plain = CAMPAIGNS["garments"]
+run("garments", emails, sent, send=capture_send, seed="me@x.com", delay=(0, 0), do_not_email_file=dne, openers_file=openers,
+    companies_file=os.path.join(d, "no_companies.csv"))
+from send_campaign import with_company
+plain = dict(zip(("body", "html"), with_company(CAMPAIGNS["garments"]["body"], CAMPAIGNS["garments"]["html"], "")))
 assert "Greetings from Mehran Prints!\n\nAs a knitwear house & PHMA member you print a lot.\n\nWe would like" in bodies["p@x.com"]
 assert "<p>As a knitwear house &amp; PHMA member you print a lot.</p>" in htmls["p@x.com"]  # escaped for HTML
 assert bodies["q@x.com"] == plain["body"] and htmls["q@x.com"] == plain["html"]  # not enough data: template
 assert bodies["r@x.com"] == plain["body"]  # failed status: template
+assert "welcome your company to visit" in bodies["r@x.com"]  # garments has the visit line too
 assert "knitwear house" in bodies["me@x.com"]  # check copy shows a personalised example
 assert plain["body"].count("knitwear house") == 0  # the shared template itself is untouched
+
+# Company names (no template uses COMPANY since 2026-12-17: the user prefers "your company"); kept tested for reuse
+from send_campaign import COMPANY, company_name
+assert company_name("M/s. United Towel Exporters Private Limited") == "United Towel Exporters"
+assert company_name("Nazeer Dyeing &amp; Bleaching (Pvt) Ltd") == "Nazeer Dyeing & Bleaching"
+assert company_name("HA'S INTERNATIONAL (PVT) LTD") == "Ha's International"
+assert company_name("The Best Towel Industries") == "Best Towel Industries"
+assert with_company(f"welcome {COMPANY}", f"<b>{COMPANY}</b>", company_name("Tom & Co Towels (Pvt.) Ltd.")) == \
+    ("welcome the Tom & Co Towels team", "<b>the Tom &amp; Co Towels team</b>")
+assert with_company(f"welcome {COMPANY}", "", "")[0] == "welcome your team"
+
+# Both pitches carry the visit line, and nothing is left unfilled
+with open(emails, "w") as f:
+    f.write("t@x.com\n")
+for name in CAMPAIGNS:
+    bodies, htmls = {}, {}
+    run(name, emails, os.path.join(d, f"{name}_sent2.txt"), send=capture_send, seed=None, delay=(0, 0), do_not_email_file=dne)
+    assert "welcome your company to visit our printing facility" in bodies["t@x.com"], name
+    assert "welcome your company to <b>visit our printing facility</b>" in htmls["t@x.com"], name
+    assert "[[" not in bodies["t@x.com"] + htmls["t@x.com"], name
+    with open(emails, "w") as f:
+        f.write("t@x.com\n")
 print("ok")

@@ -1,0 +1,33 @@
+22 company domains to fetch (290 done earlier)
+[1/22] ag-gigi.com.pk: ok
+[2/22] agadyeing.com.pk: failed (HTTP Error 403: Forbidden)
+[3/22] ajassociates.com.pk: ok
+[4/22] alaminexports.com: ok
+[5/22] alawwal.com: ok
+[6/22] ams-org.com: ok
+[7/22] an-textile.com: ok
+[8/22] bill-inc.com: failed (<urlopen error timed out>)
+[9/22] cambridge.com.pk: ok
+[10/22] casualsgroup.com.pk: ok
+[11/22] combined.com: ok
+[12/22] creativepearl.com.pk: failed (HTTP Error 404: Not Found)
+[13/22] duketextiles.com: ok
+[14/22] esstex.com: ok
+[15/22] habshatextilemills.com: ok
+[16/22] marfanidenim.com: ok
+[17/22] motif.com.pk: ok
+[18/22] nextgenapparels.com: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn)
+[19/22] paramountlace.com: ok
+[20/22] preimiumknits.com.pk: failed (<urlopen error [Errno -2] Name or service not known>)
+[21/22] premiumapp.com.pk: failed (<urlopen error [Errno -2] Name or service not known>)
+[22/22] thebaiggroup.com: failed (no HTML page)
+done: website text saved for 203 domains in /home/marketiq/Downloads/azeem second/mehran-marketing/leads/website_text
+7 company domains to fetch (312 done earlier)
+[1/7] ammerchandising.com: ok
+[2/7] gatronova.com: failed (HTTP Error 429: Too Many Requests)
+[3/7] haleematex.com: failed (HTTP Error 403: Forbidden)
+[4/7] ismailknit.com: blocked by robots.txt
+[5/7] machiyara.com: failed (<urlopen error [Errno -5] No address associated with hostname>)
+[6/7] sastx.biz: ok
+[7/7] us-apparelco.com: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi)
+done: website text saved for 205 domains in /home/marketiq/Downloads/azeem second/mehran-marketing/leads/website_text

@@ -1,0 +1,317 @@
+290 company domains to fetch (0 done earlier)
+[1/290] aaapparels.com: ok
+[2/290] aaeent.com: too little text
+[3/290] aba.com.pk: too little text
+[4/290] abidtextile.com: ok
+[5/290] adamjee.com.pk: blocked by robots.txt
+[6/290] admdenim.com: ok
+[7/290] ahmedenterprises.com.pk: ok
+[8/290] ahmedsons.com: failed (HTTP Error 404: Not Found)
+Traceback (most recent call last):
+  File "/home/marketiq/Downloads/azeem second/mehran-marketing/leads/fetch_websites.py", line 126, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/marketiq/Downloads/azeem second/mehran-marketing/leads/fetch_websites.py", line 118, in main
+    for i, (dom, status) in enumerate(ex.map(fetch, domains), 1):
+                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/marketiq/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/marketiq/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/home/marketiq/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/marketiq/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/marketiq/miniconda3/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/marketiq/Downloads/azeem second/mehran-marketing/leads/fetch_websites.py", line 104, in fetch
+    return dom, f"failed ({last})"
+                           ^^^^
+UnboundLocalError: cannot access local variable 'last' where it is not associated with a value
+282 company domains to fetch (8 done earlier)
+[1/282] akhtar.com.pk: failed (no HTML page)
+[2/282] akhtarsons.com: failed (<urlopen error [Errno 113] No route to host>)
+[3/282] al-abbas.com: ok
+[4/282] al-abbastextiles.com: too little text
+[5/282] alabid.com: ok
+[6/282] alameenmills.com: failed (<urlopen error [Errno -2] Name or service not known>)
+[7/282] alfazenterprise.com: ok
+[8/282] alghousia.com: ok
+[9/282] alhamzaind.com: failed (HTTP Error 403: Forbidden)
+[10/282] alimurtaza.com: too little text
+[11/282] alisameer.com: ok
+[12/282] alkaram.com: blocked by robots.txt
+[13/282] almuqeettextiles.com: ok
+[14/282] alraheemtextile.com: ok
+[15/282] alrahimtextile.com: ok
+[16/282] alshirkat.com: ok
+[17/282] alwarisind.com: ok
+[18/282] amantextile.com: ok
+[19/282] amiradnan.com: ok
+[20/282] ammerchandisingltd.com: ok
+[21/282] amna.com.pk: ok
+[22/282] amnaapparels.com: ok
+[23/282] anamsocks.com: ok
+[24/282] anisapparel.com: blocked by robots.txt
+[25/282] anmfashion.com: too little text
+[26/282] arsalanenterprises.com: ok
+[27/282] artisticapparels.com: ok
+[28/282] artisticfabricmills.com: blocked by robots.txt
+[29/282] artisticgarment.com: failed (HTTP Error 403: Forbidden)
+[30/282] artisticmilliners.com: too little text
+[31/282] ascotextile.com: ok
+[32/282] ashabitex.com: too little text
+[33/282] ashabitextile.com: ok
+[34/282] ashrafiyaknit.com: ok
+[35/282] asiagroup.org: ok
+[36/282] ayoobtextile.com: blocked by robots.txt
+[37/282] ayyoubapp.com: failed (HTTP Error 403: Forbidden)
+[38/282] azizsons.com: failed (HTTP Error 429: Too Many Requests)
+[39/282] babriimpex.com: too little text
+[40/282] baritextilemills.com: blocked by robots.txt
+[41/282] benzerapparels.com: blocked by robots.txt
+[42/282] bills-inc.com: ok
+[43/282] bktextile.com: ok
+[44/282] blisstextile.com: ok
+[45/282] bonanzagt.com: ok
+[46/282] bonanzasatrangi.com: ok
+[47/282] casual.com.pk: failed (HTTP Error 403: Forbidden)
+[48/282] casualcutssourcing.com: ok
+[49/282] chandnacorporation.com: ok
+[50/282] chottani.com: ok
+[51/282] classicgmts.com: ok
+[52/282] cliftonapparel.com: too little text
+[53/282] cogentsafa.com: ok
+[54/282] comfortapparel.net: too little text
+[55/282] commoditiesexport.com.pk: ok
+[56/282] continentalapparel.com: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-)
+[57/282] coopercanvas.com: ok
+[58/282] cottontexpvtltd.com: ok
+[59/282] creativeknits.net: too little text
+[60/282] dalalindustries.com: ok
+[61/282] dan-tex.com: ok
+[62/282] deepakperwani.com: blocked by robots.txt
+[63/282] denim-e.com: ok
+[64/282] denimclothing.biz: ok
+[65/282] denimcrafts.com: blocked by robots.txt
+[66/282] denimprive.com: too little text
+[67/282] dhedhibrothers.com: ok
+[68/282] digitalapparels.com: blocked by robots.txt
+[69/282] dlnash.com: ok
+[70/282] doubleaint.com: ok
+[71/282] dreamtexindustry.com: ok
+[72/282] eastern-garments.com: ok
+[73/282] electrosteel.com: ok
+[74/282] elegantapparels.com: blocked by robots.txt
+[75/282] epic-apparel.biz: blocked by robots.txt
+[76/282] eramfashions.com: failed (<urlopen error [Errno -2] Name or service not known>)
+[77/282] euro.com: too little text
+[78/282] faisalcorpn.com: ok
+[79/282] faisalhw.com: ok
+[80/282] faisalindustries.com.pk: ok
+[81/282] faizasamee.com: blocked by robots.txt
+[82/282] fashionandarts.com.pk: too little text
+[83/282] fashionchannel.com.pk: ok
+[84/282] fatimaapparel.com.pk: ok
+[85/282] fazalsardar.com: ok
+[86/282] feroze1888.com: ok
+[87/282] finecottontextiles.com: ok
+[88/282] fintex.com.pk: ok
+[89/282] friendsapparel.com: ok
+[90/282] fsd.paknet.com.pk: failed (<urlopen error [Errno -3] Temporary failure in name resolution>)
+[91/282] fullmoonpk.com: blocked by robots.txt
+[92/282] galaxyknitwear.pk: ok
+[93/282] galaxyknitwearco.com: ok
+[94/282] garatex.com: blocked by robots.txt
+[95/282] gatron-novatex.com: blocked by robots.txt
+[96/282] gia.com.pk: ok
+[97/282] gigi.com.pk: ok
+[98/282] global-exports.com: too little text
+[99/282] gracepak.com: ok
+[100/282] gulahmed.com: too little text
+[101/282] gwcc.pk: ok
+[102/282] hantex.biz: ok
+[103/282] harmaintextile.com: ok
+[104/282] hassanindustries.com: blocked by robots.txt
+[105/282] hhindustries.com.pk: ok
+[106/282] homecaretextiles.com: ok
+[107/282] hpshometex.com: ok
+[108/282] hrcotton.com: ok
+[109/282] hstextileindustries.com: blocked by robots.txt
+[110/282] hudson-int.com: ok
+[111/282] humeraindustries.com: ok
+[112/282] husein.com: ok
+[113/282] ihsansafety.com: ok
+[114/282] imranbros.com: ok
+[115/282] indigo.com.pk: ok
+[116/282] indus-group.com: blocked by robots.txt
+[117/282] interasiatextiles.com: blocked by robots.txt
+[118/282] internationalknitwear.com: ok
+[119/282] internationaltextile.com: ok
+[120/282] irfangarments.com: ok
+[121/282] ishratexports.com: ok
+[122/282] ismailgarments.com: ok
+[123/282] itdtextiles.com: ok
+[124/282] itsfashionfactory.com: ok
+[125/282] jbindustry.com: ok
+[126/282] kam-int.com: ok
+[127/282] kassimdenim.com: ok
+[128/282] keystonesocks.com: ok
+[129/282] khaadi.com: too little text
+[130/282] khasindustries.com: blocked by robots.txt
+[131/282] kingsapparel.com: ok
+[132/282] knitexinternational.com: failed ([Errno 104] Connection reset by peer)
+[133/282] knittex.com.pk: ok
+[134/282] knitwearenterprises.com: too little text
+[135/282] knitweartextile.com: too little text
+[136/282] knitweartree.com: too little text
+[137/282] ksk.com.pk: blocked by robots.txt
+[138/282] lakhaniintl.com: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn)
+[139/282] lakhanytex.com: too little text
+[140/282] libertymillslimited.com: ok
+[141/282] linkotex.com: blocked by robots.txt
+[142/282] luckyimpex.com: ok
+[143/282] luckyknits.com: ok
+[144/282] luckytexonline.com: ok
+[145/282] luckytextilemills.biz: ok
+[146/282] madinaoasis.com: ok
+[147/282] mahnoorenterprises.com.pk: ok
+[148/282] makhdoomdyeing.com: ok
+[149/282] maliktextiles.com: ok
+[150/282] marvaexports.com: ok
+[151/282] mco.com.pk: ok
+[152/282] meb.com.pk: too little text
+[153/282] mekotex.com: ok
+[154/282] metcogroup.com.pk: ok
+[155/282] metrotexind.com: failed (<urlopen error [Errno 111] Connection refused>)
+[156/282] mianoortextile.com: ok
+[157/282] midassafety.com: blocked by robots.txt
+[158/282] miindustries.com.pk: failed ([Errno 104] Connection reset by peer)
+[159/282] mill-tex.com: ok
+[160/282] mimaknit.com: ok
+[161/282] mj-textiles.com: ok
+[162/282] mkknits.com: ok
+[163/282] mnh-tex.com: ok
+[164/282] mntextiles.com: blocked by robots.txt
+[165/282] mohibexports.com: ok
+[166/282] mrindustry.net: ok
+[167/282] mujtabatextile.com: ok
+[168/282] multimatint.com: blocked by robots.txt
+[169/282] mustaqim.com: ok
+[170/282] myapparelzone.com: ok
+[171/282] mymknitwear.com: ok
+[172/282] naaylegarments.com: blocked by robots.txt
+[173/282] nabihainternational.com: ok
+[174/282] nadeem.com.pk: failed ([Errno 104] Connection reset by peer)
+[175/282] naeementerprise.com: ok
+[176/282] naeemimpex.com: too little text
+[177/282] nagariatextiles.com: ok
+[178/282] nasaintl.com: ok
+[179/282] naveena.net: ok
+[180/282] naveenagroup.com: ok
+[181/282] nazeerapparels.com: failed ([Errno 104] Connection reset by peer)
+[182/282] naztextilemills.com: ok
+[183/282] naztextiles.com: blocked by robots.txt
+[184/282] nfkexports.com: too little text
+[185/282] nitro-chemicals.com: ok
+[186/282] nizamcanvas.com: blocked by robots.txt
+[187/282] noor-sons.com: ok
+[188/282] noorapparels.com: too little text
+[189/282] noorgarments.com: ok
+[190/282] noorleather.com: ok
+[191/282] nova.pk: failed (HTTP Error 429: Too Many Requests)
+[192/282] ntc.com.pk: ok
+[193/282] olympiaspinning.com: blocked by robots.txt
+[194/282] pakdenimmills.com: ok
+[195/282] pakterrymills.com: failed ([Errno 104] Connection reset by peer)
+[196/282] patelexport.com: ok
+[197/282] pelknit.com: ok
+[198/282] perfectapparel.com.pk: ok
+[199/282] populargroup.com: failed (<urlopen error timed out>)
+[200/282] proline.com.pk: too little text
+[201/282] qualityexportintl.com: ok
+[202/282] rahmanapparel.com: ok
+[203/282] rainbowhosiery.com: ok
+[204/282] rajby.com.pk: ok
+[205/282] razzakent.com: too little text
+[206/282] rijafashions.com: ok
+[207/282] rizwanenterprises.com.pk: ok
+[208/282] royalhomebrands.org: failed (<urlopen error [Errno -5] No address associated with hostname>)
+[209/282] royaltextile.com.pk: failed (HTTP Error 429: Too Many Requests)
+[210/282] salmanindustries.com: ok
+[211/282] sanaulla.com: ok
+[212/282] saracorporation.com: ok
+[213/282] sattarigarments.com: ok
+[214/282] sayacotton.com: blocked by robots.txt
+[215/282] sayatex.com: failed ([Errno 104] Connection reset by peer)
+[216/282] seamconnection.com: ok
+[217/282] sfs.com.pk: ok
+[218/282] sftex.com.pk: ok
+[219/282] shabbirindustries.com: too little text
+[220/282] shaddanent.com: ok
+[221/282] shafiapparels.com: ok
+[222/282] shafitexcel.com: ok
+[223/282] shahabtextiles.com: ok
+[224/282] shaheenknitwear.com.pk: blocked by robots.txt
+[225/282] shahzadapparel.com: failed ([Errno 104] Connection reset by peer)
+[226/282] siddiqsons.com: ok
+[227/282] siddiqsons.com.pk: ok
+[228/282] sincereinternational.com: ok
+[229/282] sjamalent.com: ok
+[230/282] smartwear.com.pk: ok
+[231/282] smgroup.com.pk: failed (HTTP Error 503: Service Unavailable)
+[232/282] sonyabattla.com: too little text
+[233/282] soorty.com: ok
+[234/282] southasiantextile.com: ok
+[235/282] sqapparels.com: ok
+[236/282] stardenim.com: ok
+[237/282] styletextile.net: failed (<urlopen error timed out>)
+[238/282] sunflower.com.pk: ok
+[239/282] suntextiles.net: ok
+[240/282] supertouch.com: ok
+[241/282] swanogroup.com: ok
+[242/282] syncotex.com: ok
+[243/282] syntechfibres.com: ok
+[244/282] tajindustries.com.pk: too little text
+[245/282] tatatex.com: too little text
+[246/282] texepcc.com: too little text
+[247/282] texstyle.com.pk: ok
+[248/282] texstylecorp.com: ok
+[249/282] textilfort.com: ok
+[250/282] textradeservices.com: too little text
+[251/282] thecambridgeshop.com: ok
+[252/282] threadsconnect.com: ok
+[253/282] threestarspk.com: ok
+[254/282] tigerhosierymills.com: ok
+[255/282] toobatex.com: ok
+[256/282] towellers.com: ok
+[257/282] umar-garments.com: ok
+[258/282] unibro.com.pk: failed (no HTML page)
+[259/282] unionfabrics.com: ok
+[260/282] unionthread.com: ok
+[261/282] unitedtowel.com: ok
+[262/282] usmansons.net: ok
+[263/282] uti.com.pk: too little text
+[264/282] utopia.pk: ok
+[265/282] velocitytex.com: ok
+[266/282] vintage-textiles.com: too little text
+[267/282] vipexport.com.pk: failed (HTTP Error 429: Too Many Requests)
+[268/282] vistaapparel.com: too little text
+[269/282] vogueapparels.com: failed (<urlopen error timed out>)
+[270/282] voile.com.pk: ok
+[271/282] waseementerprises.com: ok
+[272/282] webnet.com.pk: ok
+[273/282] wintexindustries.com.pk: too little text
+[274/282] x-pertex.com: blocked by robots.txt
+[275/282] yaranatextile.com: ok
+[276/282] ykk.com.pk: ok
+[277/282] yrtextile.com.pk: ok
+[278/282] yunustextile.com: ok
+[279/282] zaco.com.pk: ok
+[280/282] zafarindustries.com: ok
+[281/282] zahratextiles.com: blocked by robots.txt
+[282/282] zamantextile.com: blocked by robots.txt
+done: website text saved for 188 domains in /home/marketiq/Downloads/azeem second/mehran-marketing/leads/website_text

@@ -33,6 +33,8 @@ DROP_DOMAINS = {"prgmea.org", "phmaonline.com", "phma.com.pk", "phma.org.pk", "t
 DROP_ADDRESSES = {"pcfamea@gmail.com", "pbedwear@gmail.com"}
 # Job and system mailboxes don't reach anyone who buys printing
 DROP_LOCAL = re.compile(r"^(noreply|no-reply|webmaster|postmaster|abuse|privacy|test|careers|jobs|hr|recruitment)$")
+# Addresses the user asked to mail even though DROP_LOCAL would skip them
+KEEP_LOCAL = {"hr@admdenim.com"}  # 2026-12-08: the only address the Sindh sectoral list gives for Artistic Denim
 DOMAIN_CACHE = os.path.join(proj, "leads", ".domain_cache.json")
 CACHE_DAYS = 7
 
@@ -118,7 +120,7 @@ def blocked(e):
 
 def junk(e):
     local, _, dom = e.partition("@")
-    return (not EMAIL.match(e) or e in DROP_ADDRESSES or DROP_LOCAL.match(local) or dom.startswith("www.")
+    return (not EMAIL.match(e) or e in DROP_ADDRESSES or (DROP_LOCAL.match(local) and e not in KEEP_LOCAL) or dom.startswith("www.")
             or dom in DROP_DOMAINS or any(dom.endswith("." + d) for d in DROP_DOMAINS))
 
 
@@ -228,6 +230,14 @@ else:
         with open(path + ".tmp", "w") as f:
             f.writelines(e + "\n" for e in emails)
         os.replace(path + ".tmp", path)
+
+# Company name per address, so send_campaign.py can name the company in the email
+path = os.path.join(proj, "companies.csv")
+with open(path + ".tmp", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["email", "company"])
+    w.writerows([r[1], r[0]] for r in rows if r[0])
+os.replace(path + ".tmp", path)
 
 counts = {}
 for r in rows:

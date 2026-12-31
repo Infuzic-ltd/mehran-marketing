@@ -1,16 +1,18 @@
 import csv
 import os
 import random
+import re
 import smtplib
+import string
 import sys
 import time
 from datetime import timedelta
-from html import escape
+from html import escape, unescape
 
 from send_mail import send_mail
 
 DELAY_SECONDS = (30, 90)    # random wait between sends; steady bursts look like spam
-MAX_PER_RUN = 50            # run once a day; a sudden 180 cold emails from one Gmail gets it flagged
+MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", 50))  # run once a day; a sudden 180 cold emails from one Gmail gets it flagged
 DO_NOT_EMAIL = "do_not_email.txt"  # people already in touch: one address, or @domain.com for a whole company
 SEED_EMAIL = "muhammadbilalarifshaikh@gmail.com"  # gets the first copy of every run, to check it lands in the inbox and not spam
 
@@ -45,6 +47,36 @@ Director | Mehran Prints</b><br>
 <b>Factory Address:</b> {FACTORY_ADDRESS}</p>"""
 
 
+# Stands in the email text for "the <company> team" (or "your team" when the name is unknown); filled per address
+COMPANY = "[[COMPANY]]"
+COMPANIES_FILE = "companies.csv"  # email,company; written by leads/build_master.py from the master workbook
+LEGAL = re.compile(r"[\s,]*\(?\b(pvt|private)\.?\)?\s*(ltd|limited)\.?$|[\s,]*\b(ltd|limited)\.?$", re.I)
+
+
+def company_name(raw):
+    """A name fit for "the ___ team": no web leftovers, "M/s.", "(Pvt) Ltd", trailing notes or shouting capitals."""
+    name = re.sub(r"<[^>]+>", "", unescape(raw or "")).split(" / ")[0]  # scraped names can carry &amp; and <span>
+    name = re.sub(r"^\s*(m/s\.?|messrs\.?|the)\s+", "", name, flags=re.I).strip()
+    name = re.sub(r"(\s*\([^)]*\))+$", "", name)  # "(Faisalabad)", "(AOP)", "(Textile Division)"
+    name = LEGAL.sub("", name).strip(" ,.-")
+    if name.isupper():
+        name = string.capwords(name.lower())
+    return name
+
+
+def load_companies(path):
+    try:
+        with open(path, newline="") as f:
+            return {r["email"].strip().lower(): company_name(r["company"]) for r in csv.DictReader(f)}
+    except FileNotFoundError:
+        return {}
+
+
+def with_company(body, html, company):
+    who = f"the {company} team" if company else "your team"
+    return body.replace(COMPANY, who), html.replace(COMPANY, escape(who))
+
+
 def html_email(*paragraphs):
     body = "\n".join(f"<p>{p}</p>" for p in paragraphs)
     return f"""<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;line-height:1.5">
@@ -68,9 +100,11 @@ We would like to introduce ourselves as an established textile screen printing f
 
 Our facility is equipped with screen printing machines and has a production capacity of 20,000+ pieces per day, enabling us to handle bulk orders while maintaining consistent quality and timely delivery.
 
-We specialize in large-format screen printing, with the capability to print designs up to 60 inches on our machine screen printing setup. This makes us well-suited for towels and other textile products requiring large, detailed, and high-quality prints.
+We specialize in large-format screen printing, with the capability to print designs up to 60 inches on our machine screen printing setup. Our prints have a super soft hand feel, so the towel stays soft to the touch while the design stays sharp and detailed. This makes us well-suited for towels and other textile products that need large, high-quality prints.
 
 We would greatly appreciate the opportunity to work with your company. If you have any towel printing samples, designs, or upcoming developments, we would be happy to develop samples for your review and demonstrate our printing capabilities.
+
+We would also be glad to welcome your company to visit our printing facility to discuss your export requirements with us.
 
 We have also shared some close-up pictures from our current production for your reference, so you can get a better idea of our print quality and finishing:
 
@@ -84,8 +118,9 @@ We look forward to the opportunity to work with you and establish a long-term bu
             "Greetings from <b>Mehran Prints!</b>",
             "We would like to introduce ourselves as an established textile screen printing facility with over <b>20 years of experience</b> in the industry. We are already serving some of Pakistan's leading towel exporters, providing reliable and high-quality printing services.",
             "Our facility is equipped with screen printing machines and has a production capacity of <b>20,000+ pieces per day</b>, enabling us to handle bulk orders while maintaining consistent quality and timely delivery.",
-            "We <b>specialize in large-format screen printing, with the capability to print designs up to 60 inches</b> on our machine screen printing setup. This makes us well-suited for towels and other textile products requiring large, detailed, and high-quality prints.",
+            "We <b>specialize in large-format screen printing, with the capability to print designs up to 60 inches</b> on our machine screen printing setup. Our prints have a <b>super soft hand feel</b>, so the towel stays soft to the touch while the design stays sharp and detailed. This makes us well-suited for towels and other textile products that need large, high-quality prints.",
             "We would greatly appreciate the opportunity to work with your company. If you have any <b>towel printing samples, designs, or upcoming developments</b>, we would be happy to develop samples for your review and demonstrate our printing capabilities.",
+            f"We would also be glad to welcome your company to <b>visit our printing facility</b> and discuss your export printing requirements with us.",
             f'We have also shared some <b>close-up pictures from our current production</b> for your reference, so you can get a better idea of our print quality and finishing: <a href="{PHOTOS_FOLDER}">View production photos</a>',
             "We look forward to the opportunity to work with you and establish a long-term business relationship.",
         ),
@@ -94,7 +129,7 @@ We look forward to the opportunity to work with you and establish a long-term bu
         "emails_file": "emails.txt",
         "sent_file": "sent.txt",
         "openers_file": "garments_openers.csv",  # Gemini-written first paragraphs (leads/personalise_garments.py)
-        "subject": "Expert Textile Automatic Screen Printing Services | Up to 60-Inch Prints | 20,000+ Pcs Daily Capacity",
+        "subject": "Screen Printing for Your Export Orders | Puff, Foil & Special Effects | 20,000+ Pcs Daily",  # round 3 (2026-12-17); round 2 was "Textile Automatic Screen Printing Services | Up to 60-Inch Prints | 20,000+ Pcs Daily Capacity"
         "body": f"""Dear Sir/Madam,
 
 Greetings from Mehran Prints!
@@ -108,6 +143,8 @@ We specialize in all kinds of prints, including Foil, High Density, Puff, Glitte
 We print on garment panels, cut pieces and fabric for apparel such as t-shirts, sweatshirts, hoodies, kidswear and sportswear, as well as home textile products. With the capability to print designs up to 60 inches on our machine screen printing setup, we can handle everything from small chest prints to large, detailed artwork.
 
 We would greatly appreciate the opportunity to work with your company. If you have any garment printing requirements, artworks, or upcoming developments, we would be happy to develop samples for your review and demonstrate our printing capabilities.
+
+We would also be glad to welcome your company to visit our printing facility and discuss your export requirements with us.
 
 We have also shared some close-up pictures from our current production for your reference, so you can get a better idea of our print quality and finishing:
 
@@ -124,6 +161,7 @@ We look forward to the opportunity to work with you and establish a long-term bu
             "We specialize in <b>all kinds of prints, including Foil, High Density, Puff, Glitter, Silicone, Crack, Flock and other special effect prints</b>.",
             "We print on <b>garment panels, cut pieces and fabric</b> for apparel such as <b>t-shirts, sweatshirts, hoodies, kidswear and sportswear</b>, as well as <b>home textile products</b>. With the capability to <b>print designs up to 60 inches</b> on our machine screen printing setup, we can handle everything from small chest prints to large, detailed artwork.",
             "We would greatly appreciate the opportunity to work with your company. If you have any <b>garment printing requirements, artworks, or upcoming developments</b>, we would be happy to develop samples for your review and demonstrate our printing capabilities.",
+            "We would also be glad to welcome your company to <b>visit our printing facility</b> and discuss your export requirements with us.",
             f'We have also shared some <b>close-up pictures from our current production</b> for your reference, so you can get a better idea of our print quality and finishing: <a href="{GARMENT_PHOTOS_FOLDER}">View production photos</a>',
             "We look forward to the opportunity to work with you and establish a long-term business relationship.",
         ),
@@ -173,8 +211,9 @@ def personalise(c, opener):
 
 
 def run(campaign, emails_file=None, sent_file=None, send=send_mail, delay=DELAY_SECONDS, max_per_run=MAX_PER_RUN,
-        do_not_email_file=DO_NOT_EMAIL, seed=SEED_EMAIL, openers_file=None):
+        do_not_email_file=DO_NOT_EMAIL, seed=SEED_EMAIL, openers_file=None, companies_file=COMPANIES_FILE):
     c = CAMPAIGNS[campaign]
+    companies = load_companies(companies_file)
     emails_file = emails_file or c["emails_file"]
     sent_file = sent_file or c["sent_file"]
     openers_file = openers_file or c.get("openers_file")
@@ -192,7 +231,7 @@ def run(campaign, emails_file=None, sent_file=None, send=send_mail, delay=DELAY_
     # It shows a personalised version when this run has one, so the opener can be checked too.
     if seed and pending:
         sample = next((openers[e] for e in pending if e in openers), None)
-        body, html = personalise(c, sample)
+        body, html = with_company(*personalise(c, sample), next((companies[e] for e in pending if companies.get(e)), ""))
         try:
             send(seed, c["subject"], body, html=html)
             print(f"Check copy sent to {seed}: make sure it landed in the inbox, not spam")
@@ -200,7 +239,9 @@ def run(campaign, emails_file=None, sent_file=None, send=send_mail, delay=DELAY_
             print(f"Check copy to {seed} failed ({e}); carrying on with the campaign")
 
     for i, email in enumerate(pending, 1):
-        body, html = personalise(c, openers.get(email))
+        if openers_file:  # re-read each time, so openers written while this run is going are used too
+            openers = load_openers(openers_file)
+        body, html = with_company(*personalise(c, openers.get(email)), companies.get(email, ""))
         try:
             send(email, c["subject"], body, html=html)
         except smtplib.SMTPRecipientsRefused:
@@ -223,6 +264,7 @@ def run(campaign, emails_file=None, sent_file=None, send=send_mail, delay=DELAY_
 
 if __name__ == "__main__":
     # No default campaign: sending the wrong pitch to a whole list can't be undone
-    if len(sys.argv) != 2 or sys.argv[1] not in CAMPAIGNS:
-        sys.exit(f"usage: python3 send_campaign.py <{'|'.join(CAMPAIGNS)}>")
-    run(sys.argv[1])
+    # Optional list + log pair for a separate batch, e.g. re-sending to people already in the campaign's sent log
+    if len(sys.argv) not in (2, 4) or sys.argv[1] not in CAMPAIGNS:
+        sys.exit(f"usage: python3 send_campaign.py <{'|'.join(CAMPAIGNS)}> [emails_file sent_file]")
+    run(sys.argv[1], *sys.argv[2:4])

@@ -1,6 +1,60 @@
+# Status 2026-12-28: garments round 3 and towel round 3 done
+- Garments round 3: all 1106 sent (`sent.txt`). Towel: 529 in `towels_sent.txt` (round 3 + 13 extras incl. 8 TMA-list firms).
+- Leftovers queued after rebuild: `emails.txt` 4 (Anwar Garments, Garatex, Saeed Sons Apparelz, Saftex), `towel_emails.txt` 3 (Hamsons inghansons.com.pk, Sabir info@sabritex.com, Saif Tex). The "40" seen mid-run was a stale count taken while the last garments emails were still going out.
+- Advised: no new cold rounds until late January (3 emails in ~2 months already); work replies; user to paste bounces; new lead lists welcome.
+- Continental Apparels (@continentalapparel.com) also blocked 2026-12-28.
+
+# 2026-12-28: Continental Home Textiles / Continental Textiles (CHTL) removed
+- User asked to remove them: `@chtl.com.pk`, `@ctl.com.pk`, `ashraf.majeed.ctl@gmail.com` added to `do_not_email.txt` (no "this round only", so permanent until the user says otherwise). None were queued; 3 got towel round 3. Continental Apparels (tanzeem@continentalapparel.com, garments) is a different firm and was left in. Master's "Do Not Email" column updates on the next rebuild.
+
+# Towel leads: TMA South Circle preliminary list 2026–28 (added 2026-12-23)
+- User shared `~/Downloads/03-PRELIMINARY_LIST_OF_T.M_.A_(S_.C)_MEMBERS_2026-2028_.pdf` (157 firms). Transcribed by hand (column layout too tangled for position parsing, cross-checked against it) into `leads/towel_sources/tma_preliminary_2026.csv`: 192 distinct emails.
+- 183 were already in the master as towel contacts (same members as the TMA voter lists in Company Contacts). 9 new; 8 are in the towel queue, weaversinternatioanl.com (PDF spelling) has no mail server.
+- Not taken: Al Mumtaz ("almumtaz.khi.comsats.net.pk", no @) and "esa-37hotmail.com". Fixed "yahoo,com"/"hotmail,com" commas (noted in source column).
+- `towel_emails.txt` = 13 (8 new + 5 whose domains answer again). Written from the master directly because a garments send was running (build_master leaves queue files alone then). Send: `python3 send_campaign.py towel` (one run).
+
+# Garments campaign, round 3 (set up 2026-12-17)
+- Towel round 3 finished 2026-12-17: all 516 sent (`towels_sent.txt`).
+- User chose a full new garments round (warned that round 2 ended only 2026-12-09). Round 2 log (1118) archived as `garments_sent_round2.txt`; `sent.txt` restarted empty.
+- Garments queue (`emails.txt`): 1106 = 1098 round-2 recipients + 1 round-1-only + 7 never mailed. None got towel round 3. 612 have an "ok" opener in `garments_openers.csv` (the same openers as round 2).
+- The 96-address re-send batch (`resend_sectoral_emails.txt`) is covered by this round: don't send it separately.
+- Decided 2026-12-17: new subject "Screen Printing for Your Export Orders | Puff, Foil & Special Effects | 20,000+ Pcs Daily"; visit line added in the user's own towel wording ("welcome your company…", no company name, no "North Karachi"). The company-name code (`COMPANY`, `companies.csv`) stays but no template uses it. Sajid, Tulip, Union, Polani, Nama Lika stay in `do_not_email.txt` for this round too.
+- 5 towel addresses whose domains answer again sit in `towel_emails.txt` (barimills, nakshbandi x2, hussainind x2).
+- Send: `python3 send_campaign.py garments` once a day (50/day, about 23 days).
+
+# Towel campaign, round 3 (set up 2026-12-10)
+- Garments queue finished 2026-12-09 (`sent.txt` 1118 for round 2). The 96-address re-send batch (`resend_sectoral_emails.txt`) was not sent.
+- Towel round 2 log (460, Nov 16–23) archived as `towels_sent_2026-11.txt`; `towels_sent.txt` restarted empty for round 3. The master shows "Towel Email 2026-10", "Towel Email 2026-11" and "Towel Email Current Round".
+- Towel queue (`towel_emails.txt`) as first built: 520 = 453 round-2 recipients + 2 round-1-only + 65 never mailed (incl. the 18 Sindh-list towel firms). 10 also got the garments email earlier this round; none in the last two days.
+- Send: `python3 send_campaign.py towel` once a day (50/day, about 11 days). Towel emails have no openers yet.
+- 2026-12-11: user removed Sajid, Tulip, Union, Polani, Nama Lika for this round (already in talks). Added to `do_not_email.txt` under a dated comment: **remove those lines when round 3 ends**. Al-Haseeb Textiles (haseebpolani@alhaseebtextiles.com) left in pending the user's answer. Same rebuild re-admitted 4 towel addresses whose domains answer again (nmtextiles.com x2, milleniumtextile.com, threestartex.com) and put 4 garments addresses in `emails.txt` (mainindustries.com.pk x2, mirtexstyle.com, mamafahd.com). Towel queue now 516. Review sheet: `towel_round3_review.xlsx`.
+- 2026-12-11 towel email copy: added "super soft hand feel" to the 60-inch paragraph, and a visit line naming the company ("We would also be glad to welcome the <company> team to visit our printing facility in North Karachi and discuss your export requirements with us."). Names come from `companies.csv` (written by every `build_master.py` run), cleaned by `company_name()` in send_campaign.py; all 516 queued addresses have one, else "your team".
+
+# Garments campaign, round 2 continued: Sindh sectoral exporters list (2026-12-08)
+- The user added `515720385-sectoral-exporters.xlsx` (Sindh lockdown-era list, Apr 2020). Only its "textile" sheet is used ("eng" and "agro food" are other industries). Parsed into `leads/sources/sectoral_exporters.csv` (garments) and `leads/towel_sources/sectoral_exporters_towels.csv` (towel/terry/home-textile firms), Karachi addresses only.
+- From 679 sheet rows: 199 are extra factory-address lines for the firm above, 77 firms list no email, so 451 distinct emails.
+- The user wants every email in the sheet, so this list ignores the Karachi-only rule (5 addresses outside Karachi or with no address). hr@admdenim.com is kept via `KEEP_LOCAL` in build_master.py. 11 addresses with misspelt domains were corrected only where the corrected domain has a mail server and its website is that same company (original spelling kept in the source column). Not corrected (unconfirmed or a different business): Silver Textile, M.A Industries, MIMA Knits, Global Exports, Denim International (gas company), Sincer (leather).
+- Result for the 450 addresses: 318 garments queue, 18 towel queue, 96 already mailed this round (55 garments, 41 towel), 18 dead domains.
+- `emails.txt` = 320 (318 + 2 older compol.com addresses whose domain answers again). `towel_emails.txt` = 68. Website text fetched (`logs/websites_2026-12-08.log`).
+- Decided 2026-12-08: textile tab only (the "eng" and "agro food" tabs are not used). The user then asked not to skip the 96 already mailed this round (55 garments, 41 towel): they are in `resend_sectoral_emails.txt` and get the garments email as a separate batch: `python3 send_campaign.py garments resend_sectoral_emails.txt garments_sent_sectoral_resend.txt` (43 of 96 have an opener). Its log name gives the master a "Garments Email sectoral_resend" column on the next rebuild.
+- Openers 2026-12-08: Gemini's free tier managed only ~1 opener every 2–3 minutes, so Claude wrote the remaining openers to the same prompt rules and ran each through `check()` (status "ok", prompt version 2). Coverage: 100 of 269 left in `emails.txt`, 73 of 96 in the re-send list; the rest are "template" with a reason (not enough data, website not live, leather tannery, unrelated website). `send_campaign.py` now re-reads openers before every email, and `MAX_PER_RUN=<n>` sets the run size.
+- Next: `export GEMINI_API_KEY=...; python3 -I leads/personalise_garments.py` (rerun after a quota stop), then `python3 send_campaign.py garments` once a day, about 7 days at 50/day. Expect more bounces than usual because the list is from 2020.
+
+# Garments campaign, round 2 continued with master v13 (2026-12-03)
+- Round 2 finished 2026-12-01: all 672 queued addresses sent (`sent.txt`). The user's master v13 ("Company Contacts" 532 rows) was rebuilt in place; the original file is kept as `backup_master_database_v13_as_received.xlsx`.
+- Garments queue (`emails.txt`): 122 new addresses, none mailed before. 53 are second contacts at companies already mailed in round 2; the user wants them included and only skips addresses already mailed. 59 come from the PHMA/FBATI 2026–28 voter lists the user added themselves; the user said to include them (emails only).
+- Website text fetched for the new company domains (`logs/websites_2026-12-03.log`). Next: `export GEMINI_API_KEY=...; python3 -I leads/personalise_garments.py`, then `python3 send_campaign.py garments` once a day (50/day, about 3 days). The key wasn't set in Claude's shell.
+- Check before any towel run: v13 tags 10 round-2 garments recipients as towel contacts (e.g. A.A. Enterprise, Pak Terry Mills, Towellers), so they sit in the 47-address towel queue only days after the garments email.
+
 # Garments campaign, round 2 (set up 2026-11-25)
 - Round 1 log (685 lines, Oct 21 – Nov 25) archived as `garments_sent_round1.txt`; `sent.txt` now logs round 2 and starts empty. The master shows "Garments Email round1" and "Garments Email Current Round".
 - Garments queue: 672 (664 round-1 recipients + 8 never mailed). At 50 a day that is about two weeks. Towel contacts stay in the towel segment and aren't included.
+
+# Gemini personalisation: website enrichment (2026-11-26)
+- Openers were almost all about location, because location was the only fact unique per company (product focus is "knitwear/hosiery" for nearly all). The prompt now leads with what the company makes and links it to the matching Mehran technique; location only as a short "we are nearby" for FB Area / North Karachi (checked against the master's address only).
+- `leads/fetch_websites.py` saves home + about/products page text for every company domain in `emails.txt` (skips Gmail/Yahoo/ISP addresses; honours robots.txt) to `leads/website_text/<domain>.txt`. Website text is given to Gemini as untrusted data and counts as a fact, so more contacts qualify.
+- Result 2026-11-26: 188 company websites read (35 blocked by robots.txt and skipped, 67 too little text or unreachable). About 54% of queued garments contacts now have an opener (was ~20%); 173 companies' openers use website details; only ~18 mention location. Extra checks added: the opener must be about their textile products (caught a mismatched website), wider "nearby" phrasings, and Mehran's own numbers (60-inch, 20,000+, Sector 16B, Block 22) are allowed. Every opener carries a `prompt` version; bump PROMPT_VERSION after prompt/check changes and run with --redo.
+- A rejected opener gets one second try with the broken rule named. `python3 -I leads/personalise_garments.py --redo` regenerates existing openers after prompt changes.
 
 # Gemini personalisation (garments only, from 2026-11-25)
 - 2026-11-25 test run: gemini-2.5-flash is closed to new users (404); gemini-flash-latest hit 503 "high demand" and then its free quota after ~6 requests. The script now retries busy errors and falls back through gemini-flash-latest → gemini-flash-lite-latest → gemini-3.1-flash-lite → gemini-2.5-flash-lite (override with `GEMINI_MODEL`, comma-separated). The first openers invented familiarity ("we have long admired"), association membership and a false "close by" claim; the prompt now forbids these and `check()` rejects them, sending that contact to the template.

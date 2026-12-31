@@ -2,3 +2,17 @@
 # One per line: a single address (ali@company.com) or a whole company (@company.com).
 bilal.shaikh@oscar.pk
 muhammadbilalarifshaikh@gmail.com
+# 2026-12-11: in talks already; skip for towel round 3 only. Remove these lines when round 3 ends.
+@sajidtex.com
+@tuliptowel.com.pk
+director.tulip@gmail.com
+tulip1@cyber.net.pk
+@uniontextile.com.pk
+@polanitex.com
+namalika1@gmail.com
+# 2026-12-28: user removed Continental Home Textiles / Continental Textiles (CHTL), all addresses
+@chtl.com.pk
+@ctl.com.pk
+ashraf.majeed.ctl@gmail.com
+# 2026-12-28: user also removed Continental Apparels
+@continentalapparel.com

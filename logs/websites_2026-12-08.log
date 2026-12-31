@@ -1,0 +1,141 @@
+133 company domains to fetch (321 done earlier)
+[1/133] abdulwahidoomer.com: ok
+[2/133] abuhurara.com.pk: ok
+[3/133] acmemills.com.pk: failed (HTTP Error 429: Too Many Requests)
+[4/133] afexport.com: ok
+[5/133] afleather.com: failed (Remote end closed connection without response)
+[6/133] afzalintl.com: ok
+[7/133] aim-textiles.com: failed (no HTML page)
+[8/133] akhtar.com: failed (HTTP Error 403: Forbidden)
+[9/133] algarments.com.pk: ok
+[10/133] alhadiexports.com: ok
+[11/133] alhaditex.com: ok
+[12/133] almunaf.com: too little text
+[13/133] alraheemweaving.com: ok
+[14/133] aluintl.com: ok
+[15/133] americansafety.com.pk: blocked by robots.txt
+[16/133] archroma.com: ok
+[17/133] artextiles.com.pk: ok
+[18/133] barimills.com.pk: ok
+[19/133] bilalbrothersind.com: ok
+[20/133] casual.com: too little text
+[21/133] chandnaindustries.com: too little text
+[22/133] crownapparel.com: blocked by robots.txt
+[23/133] crowntex.com.pk: failed (HTTP Error 403: Forbidden)
+[24/133] denim-international.com: ok
+[25/133] denimintl-garments.com: ok
+[26/133] denimone.com.pk: blocked by robots.txt
+[27/133] dingroup.com: too little text
+[28/133] eastbay.com.pk: ok
+[29/133] elite-leather.com: ok
+[30/133] emaangarment.com: ok
+[31/133] ems-enterprises.com: ok
+[32/133] enmtextiles.com: ok
+[33/133] es-apparel.com: ok
+[34/133] fakhriatanneries.com: too little text
+[35/133] fazalindustries.com: blocked by robots.txt
+[36/133] finegripgloves.com: ok
+[37/133] fivestarapparels.com.pk: failed (HTTP Error 403: Forbidden)
+[38/133] fkind.com: ok
+[39/133] fortune.com.pk: ok
+[40/133] friendscotton.com: ok
+[41/133] gadoontextile.com: ok
+[42/133] ganitexinternational.com: ok
+[43/133] gartex.com: too little text
+[44/133] ghosiatextile.com: too little text
+[45/133] globedyeing.com: ok
+[46/133] gmail.com.com: blocked by robots.txt
+[47/133] habibknits.com: ok
+[48/133] hafiztannery.com: failed (<urlopen error [Errno -3] Temporary failure in name resolution>)
+[49/133] hamidleather.com: ok
+[50/133] hayatindustries.com: too little text
+[51/133] hotrmail.com: too little text
+[52/133] hrw.com.pk: ok
+[53/133] hubleather.com: ok
+[54/133] iantexindustries.com: ok
+[55/133] imranapparel.com.pk: failed (HTTP Error 403: Forbidden)
+[56/133] iq-socks.com: ok
+[57/133] jantextile.com: blocked by robots.txt
+[58/133] jantextiles.com: failed (<urlopen error [Errno -3] Temporary failure in name resolution>)
+[59/133] jmstex.net: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi)
+[60/133] jpstex.com: too little text
+[61/133] kaysons-group.biz: failed (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )
+[62/133] khas.com.pk: failed (HTTP Error 429: Too Many Requests)
+[63/133] khaskins.net: too little text
+[64/133] limratextile.com: too little text
+[65/133] maaztex.com: ok
+[66/133] maguaritextile.com: ok
+[67/133] maksonspk.com: ok
+[68/133] massapparels.com: too little text
+[69/133] mimaleather.com: ok
+[70/133] mmc.com.pk: ok
+[71/133] moinsons.co.uk: too little text
+[72/133] mountfujitextiles.com: failed (HTTP Error 429: Too Many Requests)
+[73/133] mtex.com.pk: ok
+[74/133] nationaltenthouse.com: ok
+[75/133] newzeenat.com: ok
+[76/133] nigarapparels.com: blocked by robots.txt
+[77/133] noorcorporation.com: too little text
+[78/133] noorpur.com.pk: ok
+[79/133] ohtleathercrafts.com: blocked by robots.txt
+[80/133] orienttextiles.com: too little text
+[81/133] pakapparels.com: too little text
+[82/133] pakleather.com: ok
+[83/133] paktextileindustries.com: too little text
+[84/133] paramountpak.com: ok
+[85/133] parasfashions.pk: ok
+[86/133] populargroup.com.pk: ok
+[87/133] qamartex.com: failed (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of )
+[88/133] rajbytextiles.com: too little text
+[89/133] rajwaniapparel.com: ok
+[90/133] rajwanidenim.com: too little text
+[91/133] roomitex.com: ok
+[92/133] sahent.com: ok
+[93/133] sajidtex.com: ok
+[94/133] samaavia.com.pk: ok
+[95/133] samsclothing.biz: ok
+[96/133] santexindustries.com: ok
+[97/133] selimpex.com: failed (<urlopen error timed out>)
+[98/133] sfs.com: ok
+[99/133] shafi.com: ok
+[100/133] shaheenindustries.net: ok
+[101/133] shaheentextiles.com: failed (HTTP Error 403: Forbidden)
+[102/133] shahlaent.com: blocked by robots.txt
+[103/133] shaikhbrothers.com: ok
+[104/133] shpackages.biz: ok
+[105/133] sohailweaving.com: too little text
+[106/133] sonictextile.com: failed ([Errno 104] Connection reset by peer)
+[107/133] southcreekmills.com: blocked by robots.txt
+[108/133] spantiktextiles.com: ok
+[109/133] stitchwellgarments.com: too little text
+[110/133] sunpoind.com: failed (no HTML page)
+[111/133] superiorleather.co.uk: ok
+[112/133] sylvanapk.com: blocked by robots.txt
+[113/133] tajirimpex.com: blocked by robots.txt
+[114/133] tannery.gulfpakistan.com: too little text
+[115/133] tatapakistan.com: ok
+[116/133] tauheedinternational.com: ok
+[117/133] tex-art.com.pk: ok
+[118/133] texmark.com.pk: failed (<urlopen error [Errno -5] No address associated with hostname>)
+[119/133] textilefort.com.pk: failed (<urlopen error [Errno -2] Name or service not known>)
+[120/133] threestars.com.pk: too little text
+[121/133] tradetexservices.com: failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi)
+[122/133] uniontextile.com.pk: ok
+[123/133] united-impex.com: ok
+[124/133] unitedgarments.com: ok
+[125/133] universal-leather.com: ok
+[126/133] utopiaindustries.pk: ok
+[127/133] utopiatextile.com: ok
+[128/133] wintexindustries.com: ok
+[129/133] wintexpvtltd.com: failed (HTTP Error 500: Internal Server Error)
+[130/133] zafftextiles.com: ok
+[131/133] zahraindustries.com: failed ([Errno 104] Connection reset by peer)
+[132/133] zillionexports.com: failed (HTTP Error 500: Internal Server Error)
+[133/133] ziqitoys.com: ok
+done: website text saved for 280 domains in /home/marketiq/Downloads/azeem second/mehran-marketing/leads/website_text
+4 company domains to fetch (454 done earlier)
+[1/4] alrazzaqfibres.com: ok
+[2/4] apexgarment.net: ok
+[3/4] essatex.com: blocked by robots.txt
+[4/4] premiumtextile.com: ok
+done: website text saved for 283 domains in /home/marketiq/Downloads/azeem second/mehran-marketing/leads/website_text
